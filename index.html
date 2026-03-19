@@ -1,0 +1,1544 @@
+<b:section id='comment-widget-section' class='comment-widget' preferred='yes'>
+  <div id='comment-widget'>
+    <h3 id='comments-title'>Comments</h3>
+
+    <div id='comment-rules' style='margin-bottom: 20px; padding: 12px; background: rgba(0,0,0,0.1); border-radius: 8px; font-size: 0.9em; color: var(--muted); text-align: center; line-height: 1.5;'>
+      <strong>Fitur komentar buatan sendiri:</strong><br />
+      Masih banyak yang eror
+    </div>
+
+    <div id='auth-section'>
+      <button id='google-signin' onclick='signInWithGoogle()' title='Sign in with Google'>
+        <svg width="32" height="32" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+          <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+          <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+          <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+          <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+        </path></path></path></path></svg>
+      </button>
+
+      <button id='github-signin' onclick='signInWithGitHub()' title='Sign in with GitHub'>
+        <svg width="32" height="32" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 0 2px white);">
+          <path d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.605-3.369-1.343-3.369-1.343-.454-1.155-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.091-.647.35-1.087.636-1.337-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.026 1.592 1.026 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A9.995 9.995 0 0022 12c0-5.523-4.477-10-10-10z" fill="#000000"/>
+        </path></svg>
+      </button>
+
+      <button id='facebook-signin' onclick='signInWithFacebook()' title='Sign in with Facebook'>
+        <svg width="32" height="32" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M24 12c0-6.627-5.373-12-12-12S0 5.373 0 12c0 5.989 4.388 10.954 10.125 11.854v-8.385H7.078V12h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.234 2.686.234v2.953H15.83c-1.49 0-1.956.925-1.956 1.874V12h3.328l-.532 3.469h-2.796v8.385C19.612 22.954 24 17.989 24 12z" fill="#1877F2"/>
+        </path></svg>
+      </button>
+
+      <button id='x-signin' onclick='signInWithX()' title='Sign in with X'>
+        <svg width="32" height="32" viewbox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 0 2px white);">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="#000000"/>
+        </path></svg>
+      </button>
+
+      <div id='user-info' style='display: none; position: relative; cursor: pointer;' onclick='showReplyNotifications()'>
+        <div style='position: relative;'>
+          <img id="user-avatar" src="" alt="User Avatar" style="width: 32px; height: 32px; border-radius: 50%;"/>
+          <span id='reply-badge' style='display:none; position:absolute; top:-5px; right:-5px; background:#ff4444; color:white; font-size:10px; font-weight:bold; border-radius:50%; width:18px; height:18px; line-height:18px; text-align:center; box-shadow:0 0 5px rgba(0,0,0,0.5);'>0</span>
+        </div>
+        <span id='user-name' style='margin-left:8px;'></span>
+      </div>
+
+      <button id='google-signout' style='display:none;color:#a1a1a1;background:transparent;padding:4px 8px;border-radius:50px;border:none;cursor:pointer;font-size:0.75em;font-weight:bold;box-shadow:0 0px 8px rgba(0,0,0,0.0);transition:all 0.3s;' onclick='signOut()'>Sign out</button>
+    </div>
+
+    <div id='comment-form-container'>
+      <form id='comment-form'>
+        <input type='text' id='author' placeholder='Your Name' maxlength='50'/>
+        <textarea id='comment-text' placeholder='Write your comment...' required maxlength='1000'></textarea>
+        <div id='comment-preview' style='display:none; margin-top:10px;'>
+          <img id='comment-preview-img' style='max-width:400px; max-height:400px; width:100%; height:auto;'/>
+          <button type='button' id='remove-comment-preview'>Hapus Gambar</button>
+        </div>
+        <input type='file' id='comment-image' accept='image/jpeg,image/png,image/gif'/>
+        <button type='submit'>Post Comment</button>
+      </form>
+    </div>
+
+    <div id='comments-list'></div>
+
+    <div id='reply-notif-overlay' style='display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); z-index:9999; justify-content:center; align-items:center;'>
+      <div style='background:#222; color:white; padding:20px; border-radius:12px; max-width:400px; width:90%; max-height:80vh; overflow-y:auto; position:relative;'>
+        <button onclick='closeReplyNotifications()' style='position:absolute; top:10px; right:15px; background:none; border:none; color:#ff4444; font-size:20px; cursor:pointer;'>×</button>
+        <h3 style='margin:0 0 15px 0; text-align:center;'>Reply Baru</h3>
+        <div id='reply-notif-list'></div>
+      </div>
+    </div>
+
+    <!-- Modal Pilih Background Preset (Manual) -->
+    <div id='custom-bg-modal' style='display:none; position:fixed; inset:0; background:rgba(0,0,0,0.75); z-index:10000; justify-content:center; align-items:center;'>
+      <div style='background:#1e1e1e; color:#e0e0e0; padding:24px; border-radius:12px; width:90%; max-width:560px; max-height:85vh; overflow-y:auto; box-shadow:0 0 30px rgba(167,139,250,0.4);'>
+        <h3 style='margin:0 0 16px 0; color:#c4b5fd; text-align:center;'>Pilih Background Komentar</h3>
+        <p style='margin:0 0 20px 0; font-size:0.9em; color:#aaa; text-align:center;'>Hanya untuk Transcendent (Level 110+)</p>
+        
+        <div id='preset-bg-list' style='display:grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap:16px; padding:8px;'>
+          <!-- Gambar preset diisi via JS -->
+        </div>
+        
+        <div style='margin-top:24px; text-align:center;'>
+          <button id='custom-bg-cancel' style='padding:10px 24px; background:#444; color:#e0e0e0; border:none; border-radius:8px; cursor:pointer; margin:0 8px;'>Batal</button>
+          <button id='custom-bg-reset' style='padding:10px 24px; background:#555; color:#ccc; border:none; border-radius:8px; cursor:pointer;'>Reset ke Default</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore-compat.js"></script>
+
+  <style>
+    :root {
+      --background: var(--content-background-color, #ffffff);
+      --text: var(--content-text-color, #a1a1a1);
+      --border: var(--content-border-color, #dddddd);
+      --primary: var(--content-link-color, #007cba);
+      --primary-hover: var(--content-link-hover-color, #005a87);
+      --muted: var(--content-muted-color, #888888);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: black;
+        --text: #a1a1a1;
+        --border: #444444;
+        --primary: #40c4ff;
+        --primary-hover: #0288d1;
+        --muted: #777777;
+      }
+    }
+
+    #comment-widget {
+      max-width: 1000px;
+      width: 100%;
+      margin: 30px auto;
+      padding: 0 20px;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      box-sizing: border-box;
+    }
+
+    @media (max-width: 1024px) {
+      #comment-widget {
+        max-width: 100%;
+        margin: 20px 0;
+        padding: 0 15px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      #comment-widget {
+        padding: 0 10px;
+      }
+
+      #comment-form input,
+      #comment-form textarea,
+      .reply-form input,
+      .reply-form textarea,
+      .edit-form textarea {
+        font-size: 0.95em;
+        padding: 10px 12px;
+      }
+
+      #comment-form button,
+      .reply-form button,
+      .edit-form button {
+        width: 100%;
+        padding: 12px;
+      }
+    }
+
+    #comments-title {
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 8px;
+      margin-bottom: 20px;
+      font-size: 1.6em;
+      text-align: center;
+    }
+
+    #comment-rules {
+      margin-bottom: 25px;
+    }
+
+    #auth-section {
+      margin-bottom: 25px;
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    #google-signin, #github-signin, #facebook-signin, #x-signin {
+      background: transparent;
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    #google-signin:hover, #github-signin:hover, #facebook-signin:hover, #x-signin:hover {
+      transform: scale(1.15);
+    }
+
+    #google-signout {
+      color: #a1a1a1;
+      background: transparent;
+      padding: 6px 14px;
+      border-radius: 50px;
+      border: 1px solid #a1a1a1;
+      cursor: pointer;
+      font-size: 0.8em;
+      transition: all 0.3s;
+    }
+
+    #google-signout:hover {
+      background: #cc0000;
+      color: white;
+      border-color: #cc0000;
+    }
+
+    #user-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    #comment-form-container {
+      margin: 30px 0;
+    }
+
+    #comment-form input[type="text"],
+    #comment-form textarea,
+    .reply-form input[type="text"],
+    .reply-form textarea,
+    .edit-form textarea {
+      width: 100%;
+      margin-bottom: 12px;
+      padding: 7px 14px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: rgba(0,0,0,0.03);
+      color: var(--text);
+      font-size: 1em;
+      box-sizing: border-box;
+    }
+
+    #comment-form textarea,
+    .reply-form textarea,
+    .edit-form textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    #comment-form button,
+    .reply-form button,
+    .edit-form button {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 7px 10px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.25s;
+    }
+
+    #comment-form button:hover,
+    .reply-form button:hover,
+    .edit-form button:hover {
+      background: var(--primary-hover);
+    }
+
+    .cancel-reply, .cancel-edit, .remove-image, .remove-reply-preview {
+      background: var(--border);
+      color: var(--text);
+      padding: 1px 5px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      margin-left: 0px;     
+    }
+
+    .comment {
+      margin-bottom: 20px;
+      padding: 16px 20px;
+      border-radius: 10px;
+      border: 1px solid #a1a1a1;
+      background: transparent;
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (max-width: 600px) {
+      .comment {
+        padding: 14px 16px;
+      }
+    }
+
+    .comment[style*="--level"] {
+      --hue: calc(var(--level, 1) * 137.508);
+      border: 1px solid hsl(var(--hue), 85%, 60%);
+      box-shadow: 0 0 10px hsl(var(--hue), 80%, 45%);
+    }
+
+    .comment[style*="--level"]:hover {
+      border-color: hsl(var(--hue), 90%, 70%);
+      box-shadow: 0 0 14px hsl(var(--hue), 85%, 55%);
+      transform: translateY(-1px);
+    }
+
+    .comment-author {
+      display: flex;
+      align-items: center;
+      font-weight: bold;
+      color: #FF9854;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .comment-author img {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .comment-text {
+      margin: 8px 0 25px 0;
+      line-height: 1.5;
+      word-wrap: break-word;
+      white-space: pre-wrap;
+    }
+
+    .comment-image {
+      width: 100%;
+      max-width: 400px;
+      height: auto;
+      margin: 10px 0 30px 0;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      object-fit: contain;
+    }
+
+    .comment-date {
+      font-size: 0.8em;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .comment-actions {
+      margin-top: 15px;
+    }
+
+    .reply-button, .edit-button, .delete-button {
+      background: none;
+      border: none;
+      color: #005A87;
+      cursor: pointer;
+      font-size: 0.9em;
+      margin-right: 15px;
+    }
+
+    .reply-button:hover, .edit-button:hover, .delete-button:hover {
+      color: var(--primary-hover);
+    }
+
+    .replies {
+      margin-left: 20px;
+      border-left: 2px solid var(--border);
+      padding-left: 15px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .replies {
+        margin-left: 15px;
+        padding-left: 12px;
+      }
+    }
+
+    .reply-form-container, .edit-form-container {
+      margin-top: 15px;
+      padding: 15px;
+      background: rgba(0, 0, 0, 0.1);
+      border-radius: 10px;
+      display: none;
+    }
+
+    .no-comments {
+      text-align: center;
+      color: #ff4444;
+      font-style: italic;
+      padding: 20px;
+    }
+
+    /* ──────────────────────────────── BADGE & LEVEL STYLING ──────────────────────────────── */
+
+    .badge {
+      font-size: 0.75em;
+      padding: 3px 8px;
+      border-radius: 12px;
+      font-weight: bold;
+      color: black;
+      display: inline-block;
+      min-width: 22px;
+      text-align: center;
+      background: hsl(calc(var(--level, 1) * 137.508), 90%, 55%);
+      box-shadow: 0 0 8px hsl(calc(var(--level, 1) * 137.508), 90%, 45%);
+      border: 2px solid hsl(calc(var(--level, 1) * 137.508), 85%, 60%);
+      transition: all 0.3s ease;
+    }
+
+    .badge.vip {
+      background: linear-gradient(45deg, #ff00ff, #00ffff, #ffff00, #ff00ff) !important;
+      color: #000 !important;
+      box-shadow: inset 0 0 15px #ffff00 !important;
+      border: 2px solid transparent !important;
+    }
+
+    .badge.admin-mod {
+      background-image: url('https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj6guCzS4wdlExCC_PhnWT4PcciQRS0O_6N6_J2jle_3zo7jbZBXOQHyflC-QaLEepGf6jEUavSur36R924EG74mof53UgLZOibpV_wQ2UY-WoVhbjKZzXd6lehGULU49J-pyJp0DaSewhbrRGIwiSZ9Kvm1VsiKik32QNMCE7FA85D__DVHJvezu4JzMo/s1600/Untitled8763.png') !important;
+      background-size: cover !important;
+      background-position: center !important;
+      background-repeat: no-repeat !important;
+      background-color: transparent !important;
+      border: 2px solid #39ff14 !important;
+      border-radius: 12px !important;
+      box-shadow: inset 0 0 16px #39ff14 !important, 0 0 12px rgba(57, 255, 20, 0.6) !important;
+      color: white !important;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.9) !important;
+      font-weight: bold !important;
+      padding: 5px 12px !important;
+      min-width: 90px !important;
+      text-align: center !important;
+      --hue: unset !important;
+      transition: all 0.3s ease;
+    }
+
+    .badge.admin-mod:hover {
+      transform: scale(1.08) !important;
+      box-shadow: inset 0 0 20px #39ff14aa !important, 0 0 18px #39ff14cc !important;
+    }
+
+    .comment.admin-mod,
+    .comment.admin-mod[style],
+    .comment.admin-mod[style*="--level"],
+    .comment.admin-mod:hover {
+      background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), 
+                  url('https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj6guCzS4wdlExCC_PhnWT4PcciQRS0O_6N6_J2jle_3zo7jbZBXOQHyflC-QaLEepGf6jEUavSur36R924EG74mof53UgLZOibpV_wQ2UY-WoVhbjKZzXd6lehGULU49J-pyJp0DaSewhbrRGIwiSZ9Kvm1VsiKik32QNMCE7FA85D__DVHJvezu4JzMo/s1600/Untitled8763.png') center/cover no-repeat !important;
+    }
+
+    .comment.admin-mod {
+      --hue: calc(var(--level, 1) * 137.508) !important;
+      background: hsla(var(--hue), 85%, 55%, 0.35) !important;
+      border: 2px solid #39ff14 !important;
+      box-shadow: inset 0 0 16px #39ff14 !important, 0 0 12px #39ff1480 !important;
+      color: white !important;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.8) !important;
+      min-height: 120px !important;
+      padding: 16px !important;
+      border-radius: 12px !important;
+    }
+
+    .comment.vip {
+      border: 2px solid transparent !important;
+      border-image: linear-gradient(45deg, #ff00ff, #00ffff, #ffff00, #ff00ff) 1 !important;
+      background: linear-gradient(45deg, rgba(255,0,255,0.5), rgba(0,255,255,0.5), rgba(255,255,0,0.5), rgba(255,0,255,0.5)) !important;
+      box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.6) !important;
+    }
+
+    .comment.elite,
+    .comment.epic {
+      --hue: calc(var(--level, 1) * 137.508);
+      --hue-glow: calc(var(--hue) + 180deg);
+      background: hsla(var(--hue), 85%, 55%, 0.2) !important;
+      border: 2px solid hsla(var(--hue), 90%, 60%, 0.7) !important;
+      box-shadow: inset 0 0 14px hsla(var(--hue), 80%, 45%, 0.45), 0 0 12px hsla(var(--hue-glow), 90%, 50%, 0.6) !important;
+    }
+
+    .comment.elite:hover,
+    .comment.epic:hover {
+      background: hsla(var(--hue), 90%, 60%, 0.2) !important;
+      box-shadow: inset 0 0 18px hsla(var(--hue), 85%, 50%, 0.55), 0 0 18px hsla(var(--hue-glow), 95%, 55%, 0.8) !important;
+      transform: translateY(-2px) !important;
+    }
+
+    .comment.legendary:not(.transcendent) {
+      background: linear-gradient(45deg, rgba(255,0,0,0.3), rgba(255,127,0,0.25), rgba(255,255,0,0.2), rgba(0,255,0,0.25), rgba(0,0,255,0.3), rgba(75,0,130,0.25), rgba(139,0,255,0.3)) !important;
+      background-size: 300% !important;
+      border: 2px solid rgba(255,255,255,0.6) !important;
+      box-shadow: inset 0 0 16px rgba(255,255,255,0.3), 0 0 14px rgba(255,255,255,0.6) !important;
+      animation: rainbow-bg 12s linear infinite, legend-glow 5s ease-in-out infinite alternate;
+    }
+
+    @keyframes rainbow-bg {
+      0%   { background-position: 0% 50%; }
+      100% { background-position: 300% 50%; }
+    }
+
+    .badge.elite:hover,
+    .badge.epic:hover,
+    .badge.legendary:hover {
+      transform: scale(1.08) !important;
+    }
+
+    /* TRANSCENDENT (LEVEL 110+) */
+    .badge.transcendent {
+      background: linear-gradient(135deg, #a78bfa, #7c3aed, #4c1d95, #6d28d9) !important;
+      color: white !important;
+      border: 2px solid #c4b5fd !important;
+      box-shadow: 0 0 16px #a78bfa80, inset 0 0 10px #c4b5fd40 !important;
+      animation: transcendent-glow 3s ease-in-out infinite alternate !important;
+    }
+
+    @keyframes transcendent-glow {
+      0% { box-shadow: 0 0 12px #a78bfa60, inset 0 0 8px #c4b5fd30; }
+      100% { box-shadow: 0 0 28px #a78bfaaa, inset 0 0 14px #c4b5fd60; }
+    }
+
+    .comment.transcendent {
+      background-image: var(--custom-bg, none) !important;
+      background-size: cover !important;
+      background-position: center center !important;
+      background-repeat: no-repeat !important;
+      background-color: transparent !important;
+      border: 2px solid #a78bfa !important;
+      box-shadow: inset 0 0 30px rgba(167,139,250,0.45), 0 0 20px rgba(167,139,250,0.6) !important;
+      overflow: hidden;
+    }
+
+    .comment.transcendent::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(10,10,25,0.45);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .comment.transcendent > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    .comment.transcendent .comment-text {
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.8), -1px -1px 3px rgba(0,0,0,0.8), 0 0 5px rgba(0,0,0,0.7) !important;
+      color: #ffffff !important;
+      font-weight: 400 !important;
+      line-height: 1.7 !important;
+    }
+
+    .transcendent-gear {
+      position: absolute !important;
+      top: 10px !important;
+      right: 10px !important;
+      z-index: 10 !important;
+      width: 34px;
+      height: 34px;
+      background: rgba(30, 30, 45, 0.85);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 18px;
+      color: #d8b4fe;
+      border: 2px solid #a78bfa;
+      box-shadow: 0 0 12px rgba(167, 139, 250, 0.6);
+      transition: all 0.25s ease;
+    }
+
+    .transcendent-gear:hover {
+      background: #a78bfa;
+      color: #111;
+      transform: scale(1.12) rotate(20deg);
+    }
+
+    /* GOLDEN RATIO BADGE LEVEL BIASA - PAKSA DENGAN !IMPORTANT */
+    .badge[data-level]:not(.transcendent):not(.admin-mod):not(.vip),
+    .badge:not(.transcendent):not(.admin-mod):not(.vip)[style*="--level"] {
+      --hue: calc(var(--level, 1) * 137.508) !important;
+      background: hsl(var(--hue), 90%, 55%) !important;
+      border: 2px solid hsl(var(--hue), 85%, 60%) !important;
+      box-shadow: 0 0 12px hsl(var(--hue), 90%, 45%) !important;
+      opacity: 1 !important;
+    }
+
+    .comment[data-level]:not(.transcendent):not(.admin-mod):not(.vip),
+    .comment:not(.transcendent)[style*="--level"] {
+      border: 2px solid hsl(var(--hue), 85%, 60%) !important;
+      box-shadow: 0 0 12px hsl(var(--hue), 80%, 45%) !important;
+    }
+  </style>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyDKB9MaYpL2uH3SWFdai3I997ONPKK16YA",
+      authDomain: "miko-roku.firebaseapp.com",
+      projectId: "miko-roku",
+      storageBucket: "miko-roku.firebasestorage.app",
+      messagingSenderId: "895068843909",
+      appId: "1:895068843909:web:ffe2abf2644799b4f79eec"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+
+    let postId = window.location.pathname + window.location.search;
+    postId = postId
+      .replace(/^[\/]+|[\/]+$/g, '')
+      .replace(/[\/]/g, '__')
+      .replace(/\.html$/, '')
+      .replace(/[^a-zA-Z0-9-_]/g, '_')
+      .replace(/_+/g, '_')
+      .replace(/^_|_$/g, '');
+    if (!postId || postId === '' || postId === 'index') postId = 'home';
+
+    console.log('postId yang digunakan:', postId);
+
+    const adminEmails = ['mikorokuscan@gmail.com', 'emailmod1@gmail.com'];
+    const vipEmails = ['moemaomao@gmail.com', 'emailvip2@gmail.com'];
+
+    let currentUser = null;
+    let unsubscribeComments = null;
+    let unreadReplies = 0;
+    let replyNotifications = [];
+
+    const ANONYMOUS_AVATAR = 'https://www.mikoroku.top/favicon.ico';
+    const LOCALSTORAGE_KEY = 'commentWidget_customUsername';
+    const GITHUB_USERNAME_KEY = 'commentWidget_githubUsername';
+
+    const presetBackgrounds = [
+      "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiKkFmaZkzbvpGGnX3ZNbjm6TLBgA0YuED1WHhXKteLXSFgjaX6OF04caLqWj8s-oOeu6yW5E7eq-H7VI8zh-4zlppx5QwnuSPPzBHQsOh7NzU5aERx5UjnDQthIFZvm4-Ap93QfB2GvKdw8lWcuw-VYHRMQKatJA9wOHyVgE-Ye-_P3FygCvVLdYvYndM/s1600/Untitled8891_20260118233138.jpg",
+      "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhVdFjrCPO88Sl9TEb4gPYT3jILpzLMXl9qXx_JMaOAStzDbOhBZFH827L26UF3vnJue24NvGEZbXzFmKtL9mBJk9tZVoP2TB6FuAzVo2BS5xyD1VlIhMsOxtPidyvTEO6TP_W-YRFXTRApjwixvusFQzkDyYR-AsYk92EojBlYK1Ym9bhj_KS7zCAXMYw/s1600/Untitled8891_20260118233303.jpg",
+      "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgbH97wkDQQcXYBoqEkamVAj8fhdRfh-WwqdQp5F9WRQ5TrOdhdKMHOUFgXcfFbD-2LCdDlkWYAULmO_X_XJBslbkZgazawbm-jAMgU5VDfGOvbQPY35j-t6DOLxcrl5CsVELQ3TrevXuNhINt-vA62tTPvamPTbB1KUnWflBJ1znTSv2I3dLcL4fBZhKA/s1600/Untitled8891_20260118233414.jpg",
+      "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjZBTdSuiz-YDdmIokyyIF2XOvLO878hV1I4XttnqvArkXkj7_e4Ubcwrmdq8IqfG1IzE9ZMsxrA9J4YUdS5eDQP2DLwvoGajBu8j-v0TiYnog057IBeOi1MG95knZ06ck1UaX5vC-t-qpezTF10JJ1U3sXpoEDndOnvxe5TY2hgH6zRwhT0h7YqIvMA_g/s1600/Untitled8891_20260118233518.jpg",
+      "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhumjcHanqOkA4Dksm41T48pq__IAO1QzDwbAdQttM-aBycQ5bUCc9ttclTGAE241mHNK4I2VRdScHJzq7HbKcnGjWOGqqMEP2c2niCWg0QlczhTpBQ4NGMPFM6cGANHPU3rGcz3rzAMDdQRhGSa3eNQaT9DcfEbX7uzUepWvg9aQi7EEkpaIek7JZF-hMZ7W6JMM9lILyQ31LXF8x3Vc_fu3ZPLGIsRbXOVnEsp6WNKJDWX3FwasdLi7Z3jtcyHsZ0BCu8/s1600/Untitled8891_20260118233742.jpg",
+      "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgazDKXl1Gb96Nt_fvuV4s5bplKsRxZkarCAeu-HuXMXPVce9Gr6NnJLDvL_UpXimTTZN70OTfu0n9CEzrI0t7bdQfqHO6AG4nwsh7GaXQmWOk3vxsZe5cKM6UQ-yeEgY9aUiJywHHL9X-DGXm80AOmhSaWnkp2fZGDKObrTDfQU3PggY-KIq5xVoZ9yco/s1600/Untitled8891_20260118233950.jpg",
+      "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgpBk3e5wfPHrCTETjIwzAbbR5k5GtaQy-0Oq8y4R6o65TP01m5GANHPU3rGcz3rzAMDdQRhGSa3eNQaT9DcfEbX7uzUepWvg9aQi7EEkpaIek7JZF-hMZ7W6JMM9lILyQ31LXF8x3Vc_fu3ZPLGIsRbXOVnEsp6WNKJDWX3FwasdLi7Z3jtcyHsZ0BCu8/s1600/Untitled8891_20260118234126.jpg",
+      "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgORpCfpFv0IypUWUFC8uanzd74JwdrzDnX7oTDbZwbbpz6J5h0T2ZQxshWO5Z72SLQyMQg_-TIQJvAapdYKOyWqplRy1Bdk9F8qWb9eC_CkO141xZC-6dwzs76JMwUVyYr3_ONXaApTIc5SIMre-cz5M8FeFCj5pAiFAdthNDyqKwSaH2qfNwQWOUxh3c/s1600/Untitled8891_20260118234215.jpg"
+    ];
+
+    function getBase64(file, callback) {
+      if (!file) return callback(null);
+      if (file.size > 5 * 1024 * 1024) {
+        alert('Image too large (max 5MB)');
+        return callback(null);
+      }
+      const reader = new FileReader();
+      reader.onload = () => callback(reader.result);
+      reader.onerror = () => callback(null);
+      reader.readAsDataURL(file);
+    }
+
+    function handlePaste(e, textarea, previewContainer, previewImg, removeBtn) {
+      const clipboardData = e.clipboardData || window.clipboardData;
+      if (!clipboardData) return;
+
+      const items = clipboardData.items;
+      for (let item of items) {
+        if (item.type.includes('image')) {
+          const blob = item.getAsFile();
+          if (blob) {
+            e.preventDefault();
+            getBase64(blob, base64 => {
+              if (base64) {
+                previewImg.src = base64;
+                previewContainer.style.display = 'block';
+                textarea.dataset.pastedImage = base64;
+                removeBtn.onclick = () => {
+                  previewContainer.style.display = 'none';
+                  textarea.dataset.pastedImage = '';
+                };
+              }
+            });
+          }
+          break;
+        }
+      }
+    }
+
+    function signInWithGoogle() {
+      const provider = new firebase.auth.GoogleAuthProvider();
+      auth.signInWithPopup(provider);
+    }
+
+    function signInWithGitHub() {
+      const provider = new firebase.auth.GithubAuthProvider();
+      provider.addScope('user:email');
+      auth.signInWithPopup(provider)
+        .then(result => {
+          let githubUsername = '';
+          if (result.additionalUserInfo && result.additionalUserInfo.username) {
+            githubUsername = result.additionalUserInfo.username;
+          } else if (result.user.email && result.user.email.includes('@users.noreply.github.com')) {
+            githubUsername = result.user.email.split('@')[0];
+          }
+          if (githubUsername) {
+            localStorage.setItem(GITHUB_USERNAME_KEY, githubUsername);
+            updateUI();
+          }
+        })
+        .catch(error => {
+          console.error('Gagal login GitHub:', error);
+          alert('Gagal login GitHub: ' + error.message);
+        });
+    }
+
+    function signInWithFacebook() {
+      const provider = new firebase.auth.FacebookAuthProvider();
+      auth.signInWithPopup(provider);
+    }
+
+    function signInWithX() {
+      const provider = new firebase.auth.TwitterAuthProvider();
+      auth.signInWithPopup(provider);
+    }
+
+    function signOut() {
+      auth.signOut().then(() => {
+        currentUser = null;
+        localStorage.removeItem(LOCALSTORAGE_KEY);
+        localStorage.removeItem(GITHUB_USERNAME_KEY);
+        updateUI();
+        location.reload();
+      }).catch(error => {
+        alert('Gagal sign out: ' + error.message);
+      });
+    }
+
+    function updateUI() {
+      const signinGoogle = document.getElementById('google-signin');
+      const signinGithub = document.getElementById('github-signin');
+      const signinFacebook = document.getElementById('facebook-signin');
+      const signinX = document.getElementById('x-signin');
+      const signout = document.getElementById('google-signout');
+      const userInfo = document.getElementById('user-info');
+      const avatar = document.getElementById('user-avatar');
+      const name = document.getElementById('user-name');
+      const authorInput = document.getElementById('author');
+
+      if (currentUser) {
+        signinGoogle.style.display = 'none';
+        signinGithub.style.display = 'none';
+        signinFacebook.style.display = 'none';
+        signinX.style.display = 'none';
+        signout.style.display = 'inline-block';
+        userInfo.style.display = 'flex';
+
+        avatar.src = currentUser.photoURL || ANONYMOUS_AVATAR;
+
+        let displayName = currentUser.displayName || 'User';
+
+        if (currentUser.providerData && currentUser.providerData.some(p => p.providerId === 'github.com')) {
+          const githubUsername = localStorage.getItem(GITHUB_USERNAME_KEY);
+          if (githubUsername) {
+            displayName = githubUsername;
+          } else if (currentUser.email && currentUser.email.includes('@users.noreply.github.com')) {
+            displayName = currentUser.email.split('@')[0];
+            localStorage.setItem(GITHUB_USERNAME_KEY, displayName);
+          }
+        }
+
+        name.textContent = displayName;
+
+        const savedName = localStorage.getItem(LOCALSTORAGE_KEY);
+        if (authorInput) authorInput.value = savedName || displayName;
+
+        document.querySelectorAll('.reply-author').forEach(input => {
+          if (!input.value.trim()) {
+            input.value = savedName || displayName;
+          }
+        });
+      } else {
+        signinGoogle.style.display = 'inline-block';
+        signinGithub.style.display = 'inline-block';
+        signinFacebook.style.display = 'inline-block';
+        signinX.style.display = 'inline-block';
+        signout.style.display = 'none';
+        userInfo.style.display = 'none';
+
+        const savedName = localStorage.getItem(LOCALSTORAGE_KEY);
+        if (authorInput) authorInput.value = savedName || 'Anonymous';
+
+        document.querySelectorAll('.reply-author').forEach(input => {
+          input.value = savedName || 'Anonymous';
+        });
+      }
+    }
+
+    function setupAuthorInputListener() {
+      const authorInput = document.getElementById('author');
+      if (authorInput) {
+        authorInput.addEventListener('input', () => {
+          const value = authorInput.value.trim();
+          if (value && value !== 'Anonymous') {
+            localStorage.setItem(LOCALSTORAGE_KEY, value);
+          } else {
+            localStorage.removeItem(LOCALSTORAGE_KEY);
+          }
+        });
+      }
+
+      document.addEventListener('input', e => {
+        if (e.target.classList.contains('reply-author')) {
+          const value = e.target.value.trim();
+          if (value && value !== 'Anonymous') {
+            localStorage.setItem(LOCALSTORAGE_KEY, value);
+          } else {
+            localStorage.removeItem(LOCALSTORAGE_KEY);
+          }
+        }
+      });
+    }
+
+    function getCommentLevel(count) {
+      const level = Math.floor(count / 5) + 1;
+      return level;
+    }
+
+    async function updateUserCommentCount() {
+      if (!currentUser) return;
+      const uid = currentUser.uid;
+      const userStatRef = db.collection('userStats').doc(uid);
+      try {
+        await db.runTransaction(async (tx) => {
+          const doc = await tx.get(userStatRef);
+          const current = doc.exists ? (doc.data().commentCount || 0) : 0;
+          tx.set(userStatRef, { commentCount: current + 1 }, { merge: true });
+        });
+      } catch (e) {
+        console.error('Gagal update userStats:', e);
+      }
+    }
+
+    function updateReplyBadge() {
+      const badge = document.getElementById('reply-badge');
+      if (!badge) return;
+
+      if (unreadReplies > 0) {
+        badge.textContent = unreadReplies > 99 ? '99+' : unreadReplies;
+        badge.style.display = 'block';
+      } else {
+        badge.style.display = 'none';
+      }
+    }
+
+    function showReplyNotifications() {
+      const overlay = document.getElementById('reply-notif-overlay');
+      const list = document.getElementById('reply-notif-list');
+
+      if (!overlay || !list) return;
+
+      list.innerHTML = '';
+
+      if (replyNotifications.length === 0) {
+        list.innerHTML = '<p style="text-align:center;color:#888;">Tidak ada reply baru</p>';
+      } else {
+        replyNotifications.forEach(function(notif, index) {
+          const author = notif.author || 'Unknown';
+          const text = notif.text || '[reply masih error]';
+          const snippet = text.substring(0, 100);
+          const ellipsis = text.length > 100 ? '...' : '';
+          const timeStr = notif.date ? new Date(notif.date).toLocaleString() : 'Waktu tidak diketahui';
+
+          let slug = notif.postId || '';
+
+          slug = slug.replace(/_html_m_1$/, '');
+          slug = slug.replace(/\/html\/m\/\d+$/, '');
+          slug = slug.replace(/\?m=\d+$/, '');
+          slug = slug.replace(/\/m\/\d+$/, '');
+          slug = slug.replace(/\/html$/, '');
+          slug = slug.replace(/_/g, '/');
+          slug = slug.replace(/\/+$/, '');
+
+          const postLink = slug 
+            ? 'https://www.mikoroku.top/' + slug + '.html'
+            : window.location.href;
+
+          const html = 
+            '<div class="notif-item">' +
+              '<span class="author">' + author + '</span> membalas komentarmu:' +
+              '<div style="margin:6px 0; font-size:0.95em;">' + snippet + ellipsis + '</div>' +
+              '<div class="time" style="font-size:0.8em; color:#888;">' + timeStr + '</div>' +
+              '<a href="' + postLink + '" target="_blank" style="display:block; margin-top:12px; padding:12px 20px; background:#40c4ff; color:white; border-radius:8px; text-decoration:none; font-weight:bold; text-align:center; cursor:pointer;">' +
+              'Buka Postingan & Balasan →' +
+              '</a>';
+
+          const item = document.createElement('div');
+          item.innerHTML = html;
+          list.appendChild(item);
+        });
+      }
+
+      overlay.style.display = 'flex';
+    }
+
+    function closeReplyNotifications() {
+      document.getElementById('reply-notif-overlay').style.display = 'none';
+      unreadReplies = 0;
+      replyNotifications = [];
+      updateReplyBadge();
+
+      if (currentUser) {
+        db.collection('notifications').doc(currentUser.uid).set({ replies: [] }, { merge: true });
+      }
+    }
+
+    async function addReplyNotification(parentComment) {
+      if (!currentUser || !parentComment.uid) return;
+
+      const notifData = {
+        parentId: parentComment.id,
+        author: currentUser.displayName || 'Someone',
+        text: document.getElementById('comment-text')?.value?.trim() || '',
+        date: Date.now(),
+        read: false,
+        postId: postId,
+        postTitle: document.title
+      };
+
+      try {
+        await db.collection('notifications').doc(parentComment.uid).update({
+          replies: firebase.firestore.FieldValue.arrayUnion(notifData)
+        });
+      } catch (e) {
+        console.error('Gagal update notif:', e);
+        await db.collection('notifications').doc(parentComment.uid).set({
+          replies: [notifData]
+        }).catch(err => console.error('Gagal create notif:', err));
+      }
+    }
+
+    function loadUserNotifications() {
+      if (!currentUser) return;
+
+      db.collection('notifications').doc(currentUser.uid).onSnapshot(doc => {
+        if (doc.exists) {
+          const data = doc.data();
+          replyNotifications = data.replies || [];
+          unreadReplies = replyNotifications.filter(n => !n.read).length;
+          updateReplyBadge();
+        } else {
+          unreadReplies = 0;
+          replyNotifications = [];
+          updateReplyBadge();
+        }
+      });
+    }
+
+    function isTranscendent(level) {
+      return level >= 110;
+    }
+
+    function showCustomBgModal() {
+      const modal = document.getElementById('custom-bg-modal');
+      if (!modal) return;
+
+      const list = document.getElementById('preset-bg-list');
+      list.innerHTML = '';
+
+      presetBackgrounds.forEach(url => {
+        const div = document.createElement('div');
+        div.style.cursor = 'pointer';
+        div.style.borderRadius = '8px';
+        div.style.overflow = 'hidden';
+        div.style.border = '2px solid #444';
+        div.style.transition = 'all 0.2s';
+        div.innerHTML = `<img src="${url}" alt="Preset BG" style="width:100%; height:140px; object-fit:cover;">`;
+
+        div.onclick = async () => {
+          if (!currentUser) return alert('Harus login terlebih dahulu');
+
+          try {
+            await db.collection('userStats').doc(currentUser.uid).set({
+              customCommentBg: url,
+              updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+            }, { merge: true });
+
+            alert('Background berhasil dipilih! Refresh halaman jika belum terlihat.');
+            modal.style.display = 'none';
+          } catch (err) {
+            console.error(err);
+            alert('Gagal menyimpan: ' + err.message);
+          }
+        };
+
+        div.onmouseover = () => {
+          div.style.borderColor = '#a78bfa';
+          div.style.transform = 'scale(1.05)';
+        };
+        div.onmouseout = () => {
+          div.style.borderColor = '#444';
+          div.style.transform = 'scale(1)';
+        };
+
+        list.appendChild(div);
+      });
+
+      document.getElementById('custom-bg-reset').onclick = async () => {
+        if (!currentUser) return alert('Harus login');
+        if (!confirm('Yakin reset background ke default?')) return;
+
+        try {
+          await db.collection('userStats').doc(currentUser.uid).update({
+            customCommentBg: firebase.firestore.FieldValue.delete()
+          });
+          alert('Background berhasil direset!');
+          modal.style.display = 'none';
+        } catch (err) {
+          alert('Gagal reset: ' + err.message);
+        }
+      };
+
+      modal.style.display = 'flex';
+    }
+
+    document.getElementById('custom-bg-cancel')?.addEventListener('click', () => {
+      document.getElementById('custom-bg-modal').style.display = 'none';
+    });
+
+    function renderComment(comment) {
+      const div = document.createElement('div');
+      div.className = 'comment';
+      if (comment.id) {
+        div.dataset.commentId = comment.id;
+        div.id = `comment-${comment.id}`;
+      }
+
+      const isAdminMod = comment.email && adminEmails.includes(comment.email.trim().toLowerCase());
+      const isVip = comment.email && vipEmails.includes(comment.email.trim().toLowerCase());
+
+      if (isAdminMod) div.classList.add('admin-mod');
+      else if (isVip) div.classList.add('vip');
+
+      let avatarSrc = ANONYMOUS_AVATAR;
+      if (comment.avatar) {
+        avatarSrc = comment.avatar;
+      } else if (comment.email) {
+        const hash = md5(comment.email.trim().toLowerCase());
+        avatarSrc = `https://www.gravatar.com/avatar/${hash}?s=32&d=identicon`;
+      }
+      const avatarHtml = `<img src="${avatarSrc}" alt="Avatar">`;
+
+      const isOwnComment = currentUser && (comment.uid === currentUser.uid || (comment.email && comment.email === currentUser.email));
+
+      const imageHtml = comment.image ? `<img src="${comment.image}" class="comment-image">` : '';
+
+      let badgeHtml = '';
+      let specialBadge = '';
+
+      if (comment.uid) {
+        const badgeId = `badge-${comment.id || Math.random().toString(36).substr(2, 9)}`;
+        badgeHtml = `<span class="badge" id="${badgeId}" style="display:none;" data-level="0"></span>`;
+      }
+
+      if (isAdminMod) {
+        specialBadge = `<span class="badge admin-mod">Admin/Mod</span>`;
+      } else if (isVip) {
+        specialBadge = `<span class="badge vip">VIP</span>`;
+      }
+
+      div.innerHTML = `
+        <div class="comment-author">
+          ${avatarHtml}
+          <span>${comment.author || 'Anonymous'}</span>
+          ${badgeHtml}
+          ${specialBadge}
+        </div>
+        <div class="comment-date">${comment.date ? new Date(comment.date.toDate ? comment.date.toDate() : comment.date).toLocaleString() : 'Loading...'}</div>
+        <div class="comment-text">${comment.text || ''}</div>
+        ${imageHtml}
+        <div class="comment-actions">
+          <button class="reply-button" data-comment-id="${comment.id || ''}">Reply</button>
+          ${isOwnComment ? `
+            <button class="edit-button" data-comment-id="${comment.id || ''}">Edit</button>
+            <button class="delete-button" data-comment-id="${comment.id || ''}">Delete</button>
+          ` : ''}
+        </div>
+        <div class="reply-form-container" id="reply-form-${comment.id || Math.random()}">
+          <form class="reply-form" data-parent-id="${comment.id || ''}">
+            <input type="text" class="reply-author" placeholder="Your Name" maxlength="50"/>
+            <textarea class="reply-text" placeholder="Write your reply..." required maxlength="1000"></textarea>
+            <div class="reply-preview" style="display:none; margin-top:10px;">
+              <img class="reply-preview-img" style="max-width:400px; max-height:400px; width:100%; height:auto;"/>
+              <button type="button" class="remove-reply-preview">Hapus Gambar</button>
+            </div>
+            <input type="file" class="reply-image" accept="image/jpeg,image/png,image/gif"/>
+            <button type="submit">Post Reply</button>
+            <button type="button" class="cancel-reply">Cancel</button>
+          </form>
+        </div>
+        ${isOwnComment ? `
+          <div class="edit-form-container" id="edit-form-${comment.id || ''}" style="display:none;">
+            <form class="edit-form" data-comment-id="${comment.id || ''}">
+              <textarea class="edit-text" placeholder="Edit your comment..." required maxlength="1000"></textarea>
+              <input type="file" class="edit-image" accept="image/jpeg,image/png,image/gif"/>
+              <div class="current-image-preview" style="display: none;">
+                <img class="edit-image-preview" style="max-width:400px; max-height:400px; margin-top: 10px; width:100%; height:auto;"/>
+                <button type="button" class="remove-image">Remove Image</button>
+              </div>
+              <button type="submit">Save Changes</button>
+              <button type="button" class="cancel-edit">Cancel</button>
+            </form>
+          </div>
+        ` : ''}
+      `;
+
+      if (comment.uid) {
+        const userId = comment.uid;
+        const badgeId = `badge-${comment.id || Math.random().toString(36).substr(2, 9)}`;
+
+        db.collection('userStats').doc(userId).get().then(doc => {
+          const data = doc.exists ? doc.data() : {};
+          const count = data.commentCount || 0;
+          const level = getCommentLevel(count);
+          const customBg = data.customCommentBg || '';
+
+          let badgeClass = "";
+          let badgeText = "Lv " + level;
+
+          if (level >= 110) {
+            badgeClass = "transcendent";
+            badgeText = "Transcendent Lv " + level;
+          } else if (level >= 100) {
+            badgeClass = "legendary";
+            badgeText = "Legendary Lv " + level;
+          } else if (level >= 80) {
+            badgeClass = "epic";
+            badgeText = "Epic Lv " + level;
+          } else if (level >= 50) {
+            badgeClass = "elite";
+            badgeText = "Elite Lv " + level;
+          } else {
+            badgeClass = "";
+            badgeText = "Lv " + level;
+          }
+
+          const badgeEl = document.getElementById(badgeId);
+          if (badgeEl) {
+            badgeEl.className = "badge " + badgeClass;
+            badgeEl.textContent = badgeText;
+            badgeEl.style.display = "inline-block";
+
+            badgeEl.setAttribute('data-level', level);
+            badgeEl.style.setProperty('--level', level);
+            badgeEl.style.setProperty('--hue', `calc(${level} * 137.508)`);
+          }
+
+          div.setAttribute('data-level', level);
+          div.style.setProperty('--level', level);
+          div.style.setProperty('--hue', `calc(${level} * 137.508)`);
+
+          if (level >= 50 && level < 110) {
+            let bgValue = '';
+            let borderValue = '';
+            let shadowValue = '';
+
+            if (level >= 100) {
+              bgValue = 'linear-gradient(45deg, rgba(255,0,0,0.3), rgba(255,127,0,0.25), rgba(255,255,0,0.2), rgba(0,255,0,0.25), rgba(0,0,255,0.3), rgba(75,0,130,0.25), rgba(139,0,255,0.3))';
+              borderValue = '2px solid rgba(255,255,255,0.6)';
+              shadowValue = 'inset 0 0 16px rgba(255,255,255,0.3), 0 0 14px rgba(255,255,255,0.6)';
+              div.style.backgroundSize = '300%';
+              div.style.animation = 'rainbow-bg 12s linear infinite';
+            } else {
+              bgValue = 'hsla(var(--hue), 85%, 55%, 0.2)';
+              borderValue = '2px solid hsla(var(--hue), 90%, 60%, 0.7)';
+              shadowValue = 'inset 0 0 14px hsla(var(--hue), 80%, 45%, 0.45), 0 0 12px hsla(calc(var(--hue) + 180deg), 90%, 50%, 0.6)';
+            }
+
+            div.style.cssText += `
+              background: ${bgValue} !important;
+              border: ${borderValue} !important;
+              box-shadow: ${shadowValue} !important;
+              opacity: 1 !important;
+            `;
+          }
+
+          if (level >= 110) {
+            div.classList.add('transcendent');
+            if (customBg) {
+              div.style.setProperty('--custom-bg', `url(${customBg})`);
+            }
+
+            if (currentUser && currentUser.uid === userId) {
+              const gear = document.createElement('div');
+              gear.className = 'transcendent-gear';
+              gear.innerHTML = '⚙️';
+              gear.title = 'Pilih background komentar';
+              gear.onclick = showCustomBgModal;
+              div.appendChild(gear);
+            }
+          }
+        }).catch(err => console.error('Gagal load user stats:', err));
+      }
+
+      if (comment.replies && comment.replies.length > 0) {
+        const repliesDiv = document.createElement('div');
+        repliesDiv.className = 'replies';
+        comment.replies.sort((a, b) => {
+          const dateA = a.date.toDate ? a.date.toDate() : new Date(a.date);
+          const dateB = b.date.toDate ? b.date.toDate() : new Date(b.date);
+          return dateB - dateA;
+        }).forEach(reply => {
+          repliesDiv.appendChild(renderComment(reply));
+        });
+        div.appendChild(repliesDiv);
+      }
+
+      return div;
+    }
+
+    function renderComments(comments) {
+      const commentsList = document.getElementById('comments-list');
+      const title = document.getElementById('comments-title');
+
+      let totalComments = 0;
+      commentsList.innerHTML = '';
+
+      if (comments.length === 0) {
+        commentsList.innerHTML = '<p class="no-comments">No comments yet. Be the first to comment!</p>';
+        title.textContent = 'Comments (0)';
+      } else {
+        comments.sort((a, b) => {
+          const dateA = a.date.toDate ? a.date.toDate() : new Date(a.date);
+          const dateB = b.date.toDate ? b.date.toDate() : new Date(b.date);
+          return dateB - dateA;
+        }).forEach(comment => {
+          commentsList.appendChild(renderComment(comment));
+          totalComments += 1;
+          if (comment.replies) totalComments += comment.replies.length;
+        });
+        title.textContent = `Comments (${totalComments})`;
+      }
+
+      attachReplyListeners();
+      attachEditDeleteListeners();
+      attachReplyFormListeners();
+      attachEditFormListeners();
+    }
+
+    function startRealtimeListener() {
+      if (unsubscribeComments) unsubscribeComments();
+
+      const commentsRef = db.collection('comments').doc(postId).collection('postComments');
+      unsubscribeComments = commentsRef.orderBy('date', 'desc').onSnapshot(snapshot => {
+        const comments = [];
+        snapshot.forEach(doc => {
+          comments.push({ id: doc.id, ...doc.data() });
+        });
+        renderComments(comments);
+      }, error => console.error('Snapshot error:', error));
+    }
+
+    async function addComment(authorInputValue, text, image, isReply = false, parentId = null) {
+      let finalAuthor = authorInputValue.trim();
+      if (!finalAuthor) finalAuthor = 'Anonymous';
+
+      if (finalAuthor !== 'Anonymous') {
+        localStorage.setItem(LOCALSTORAGE_KEY, finalAuthor);
+      }
+
+      const newComment = {
+        author: finalAuthor,
+        text: text.trim(),
+        image: image || null,
+        date: isReply ? Date.now() : firebase.firestore.FieldValue.serverTimestamp(),
+        replies: null,
+        avatar: currentUser ? currentUser.photoURL : ANONYMOUS_AVATAR,
+        email: currentUser ? currentUser.email : null,
+        uid: currentUser ? currentUser.uid : null
+      };
+
+      try {
+        let parentComment = null;
+        if (isReply && parentId) {
+          const parentRef = db.collection('comments').doc(postId).collection('postComments').doc(parentId);
+          await parentRef.update({
+            replies: firebase.firestore.FieldValue.arrayUnion(newComment)
+          });
+
+          const parentSnap = await parentRef.get();
+          if (parentSnap.exists) {
+            parentComment = { id: parentId, ...parentSnap.data() };
+          }
+        } else {
+          await db.collection('comments').doc(postId).collection('postComments').add(newComment);
+        }
+
+        if (currentUser) await updateUserCommentCount();
+
+        if (isReply && parentComment) {
+          await addReplyNotification(parentComment);
+        }
+      } catch (e) {
+        console.error('Gagal post:', e);
+        alert('Gagal post: ' + e.message);
+      }
+    }
+
+    async function editComment(commentId, newText, newImage) {
+      const ref = db.collection('comments').doc(postId).collection('postComments').doc(commentId);
+      const update = { text: newText.trim(), date: firebase.firestore.FieldValue.serverTimestamp() };
+      if (window.removeImageOnEdit) update.image = null;
+      else if (newImage) update.image = newImage;
+      try {
+        await ref.update(update);
+        delete window.removeImageOnEdit;
+      } catch (e) {
+        console.error('Gagal edit:', e);
+        alert('Gagal edit: ' + e.message);
+      }
+    }
+
+    async function deleteComment(commentId) {
+      if (confirm('Yakin hapus komentar?')) {
+        try {
+          await db.collection('comments').doc(postId).collection('postComments').doc(commentId).delete();
+        } catch (e) {
+          console.error('Gagal delete:', e);
+          alert('Gagal delete: ' + e.message);
+        }
+      }
+    }
+
+    function showEditForm(commentId) {
+      document.querySelectorAll('.edit-form-container').forEach(el => el.style.display = 'none');
+      const editContainer = document.getElementById(`edit-form-${commentId}`);
+      if (!editContainer) return;
+
+      db.collection('comments').doc(postId).collection('postComments').doc(commentId).get().then(doc => {
+        if (doc.exists) {
+          const comment = doc.data();
+          editContainer.querySelector('.edit-text').value = comment.text || '';
+          const previewContainer = editContainer.querySelector('.current-image-preview');
+          const previewImg = editContainer.querySelector('.edit-image-preview');
+
+          if (comment.image) {
+            previewImg.src = comment.image;
+            previewContainer.style.display = 'block';
+          } else {
+            previewContainer.style.display = 'none';
+          }
+
+          document.getElementById('comment-form-container').style.display = 'none';
+          editContainer.style.display = 'block';
+          editContainer.querySelector('.edit-text').focus();
+        }
+      }).catch(e => console.error('Gagal load edit:', e));
+    }
+
+    function attachReplyListeners() {
+      document.querySelectorAll('.reply-button').forEach(btn => {
+        btn.onclick = () => {
+          const parentId = btn.dataset.commentId;
+          const replyContainer = document.getElementById(`reply-form-${parentId}`);
+          if (replyContainer) {
+            document.querySelectorAll('.reply-form-container').forEach(el => el.style.display = 'none');
+            replyContainer.style.display = 'block';
+
+            const authorInput = replyContainer.querySelector('.reply-author');
+            if (currentUser && (!authorInput.value.trim() || authorInput.value === 'Anonymous')) {
+              const saved = localStorage.getItem(LOCALSTORAGE_KEY);
+              authorInput.value = saved || currentUser.displayName || '';
+            }
+
+            replyContainer.querySelector('.reply-text').focus();
+          }
+        };
+      });
+    }
+
+    function attachReplyFormListeners() {
+      document.querySelectorAll('.reply-form').forEach(form => {
+        const textarea = form.querySelector('.reply-text');
+        const previewContainer = form.querySelector('.reply-preview');
+        const previewImg = form.querySelector('.reply-preview-img');
+        const removeBtn = form.querySelector('.remove-reply-preview');
+
+        textarea.addEventListener('paste', e => handlePaste(e, textarea, previewContainer, previewImg, removeBtn));
+
+        form.onsubmit = e => {
+          e.preventDefault();
+          const parentId = form.dataset.parentId;
+          const authorInput = form.querySelector('.reply-author').value;
+          const text = textarea.value.trim();
+          if (!text || !parentId) return;
+
+          let image = null;
+          if (textarea.dataset.pastedImage) {
+            image = textarea.dataset.pastedImage;
+          } else {
+            const fileInput = form.querySelector('.reply-image');
+            if (fileInput.files[0]) {
+              getBase64(fileInput.files[0], base64 => {
+                addComment(authorInput, text, base64, true, parentId);
+                form.reset();
+                form.closest('.reply-form-container').style.display = 'none';
+              });
+              return;
+            }
+          }
+
+          addComment(authorInput, text, image, true, parentId);
+          form.reset();
+          textarea.dataset.pastedImage = '';
+          previewContainer.style.display = 'none';
+          form.closest('.reply-form-container').style.display = 'none';
+        };
+
+        form.querySelector('.cancel-reply').onclick = () => {
+          form.closest('.reply-form-container').style.display = 'none';
+          previewContainer.style.display = 'none';
+          textarea.dataset.pastedImage = '';
+        };
+
+        if (removeBtn) {
+          removeBtn.onclick = () => {
+            previewContainer.style.display = 'none';
+            textarea.dataset.pastedImage = '';
+          };
+        }
+      });
+    }
+
+    function attachEditFormListeners() {
+      document.querySelectorAll('.edit-form').forEach(form => {
+        const textarea = form.querySelector('.edit-text');
+        const previewContainer = form.querySelector('.current-image-preview');
+        const previewImg = form.querySelector('.edit-image-preview');
+        const removeBtn = form.querySelector('.remove-image');
+
+        textarea.addEventListener('paste', e => handlePaste(e, textarea, previewContainer, previewImg, removeBtn));
+
+        form.onsubmit = e => {
+          e.preventDefault();
+          const commentId = form.dataset.commentId;
+          const text = textarea.value.trim();
+          if (!text || !commentId) return;
+
+          let image = null;
+          if (textarea.dataset.pastedImage) {
+            image = textarea.dataset.pastedImage;
+          } else {
+            const fileInput = form.querySelector('.edit-image');
+            if (fileInput.files[0]) {
+              getBase64(fileInput.files[0], base64 => {
+                editComment(commentId, text, base64);
+                form.reset();
+                form.closest('.edit-form-container').style.display = 'none';
+                document.getElementById('comment-form-container').style.display = 'block';
+              });
+              return;
+            }
+          }
+
+          editComment(commentId, text, image);
+          form.reset();
+          textarea.dataset.pastedImage = '';
+          previewContainer.style.display = 'none';
+          form.closest('.edit-form-container').style.display = 'none';
+          document.getElementById('comment-form-container').style.display = 'block';
+        };
+
+        form.querySelector('.cancel-edit').onclick = () => {
+          form.closest('.edit-form-container').style.display = 'none';
+          document.getElementById('comment-form-container').style.display = 'block';
+          textarea.dataset.pastedImage = '';
+        };
+
+        if (removeBtn) {
+          removeBtn.onclick = () => {
+            previewContainer.style.display = 'none';
+            textarea.dataset.pastedImage = '';
+            form.querySelector('.edit-image').value = '';
+            window.removeImageOnEdit = true;
+          };
+        }
+      });
+    }
+
+    function attachEditDeleteListeners() {
+      document.querySelectorAll('.edit-button').forEach(btn => {
+        btn.onclick = () => showEditForm(btn.dataset.commentId);
+      });
+      document.querySelectorAll('.delete-button').forEach(btn => {
+        btn.onclick = () => deleteComment(btn.dataset.commentId);
+      });
+    }
+
+    document.getElementById('comment-form').onsubmit = e => {
+      e.preventDefault();
+      let authorInput = document.getElementById('author').value;
+      const text = document.getElementById('comment-text').value.trim();
+      if (!text) return alert('Comment cannot be empty');
+
+      let image = null;
+      const textarea = document.getElementById('comment-text');
+      if (textarea.dataset.pastedImage) {
+        image = textarea.dataset.pastedImage;
+      } else {
+        const fileInput = document.getElementById('comment-image');
+        if (fileInput.files[0]) {
+          getBase64(fileInput.files[0], base64 => {
+            addComment(authorInput, text, base64);
+            e.target.reset();
+            document.getElementById('author').value = authorInput;
+            document.getElementById('comment-preview').style.display = 'none';
+            textarea.dataset.pastedImage = '';
+          });
+          return;
+        }
+      }
+
+      addComment(authorInput, text, image);
+      e.target.reset();
+      document.getElementById('author').value = authorInput;
+      document.getElementById('comment-preview').style.display = 'none';
+      textarea.dataset.pastedImage = '';
+    };
+
+    document.getElementById('remove-comment-preview').onclick = () => {
+      document.getElementById('comment-preview').style.display = 'none';
+      document.getElementById('comment-text').dataset.pastedImage = '';
+    };
+
+    auth.onAuthStateChanged(user => {
+      currentUser = user;
+      updateUI();
+      setupAuthorInputListener();
+      startRealtimeListener();
+
+      if (user) {
+        loadUserNotifications();
+      } else {
+        unreadReplies = 0;
+        replyNotifications = [];
+        updateReplyBadge();
+      }
+    });
+
+    // Inisialisasi awal
+    const authorInput = document.getElementById('author');
+    if (authorInput && !currentUser) {
+      const saved = localStorage.getItem(LOCALSTORAGE_KEY);
+      authorInput.value = saved || 'Anonymous';
+    }
+
+    setupAuthorInputListener();
+    startRealtimeListener();
+  </script>
+</b:section>
